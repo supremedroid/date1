@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Vicky Mendoza Diagonal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:    #F5F0E8;
+    --parchment:#EDE5D0;
+    --warm-white:#FAF7F2;
+    --gold:     #B8973A;
+    --gold-lt:  #D4AF5A;
+    --gold-dk:  #8A6E22;
+    --forest:   #2D4A2D;
+    --forest-lt:#3D6B3D;
+    --burgundy: #7A1F2E;
+    --burg-lt:  #A83248;
+    --navy:     #1A2744;
+    --charcoal: #2C2C2C;
+    --taupe:    #8B7D6B;
+    --sand:     #C4B49A;
+    --ivory:    #FFFFF0;
+    --green-zone: #2D5A2D;
+    --yellow-zone:#7A6520;
+    --red-zone:   #7A1F2E;
+    --surface:  #FFFFFF;
+    --surface2: #F9F5EE;
+    --border:   #D8CCBA;
+    --text:     #2C2C2C;
+    --muted:    #7A6E5E;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle linen texture */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(184,151,58,0.015) 2px, rgba(184,151,58,0.015) 3px),
+      repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(184,151,58,0.015) 2px, rgba(184,151,58,0.015) 3px);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* Gold rule at top */
+  .top-rule {
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-lt), var(--gold), transparent);
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    text-align: center;
+    padding: 52px 20px 36px;
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(to bottom, var(--warm-white), var(--cream));
+  }
+
+  .eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; letter-spacing: 5px; font-weight: 500;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 9vw, 90px);
+    font-weight: 600;
+    line-height: 0.92;
+    color: var(--navy);
+    margin-bottom: 8px;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold-dk);
+    font-weight: 400;
+  }
+
+  .subtitle {
+    font-size: 13px; color: var(--taupe);
+    max-width: 440px; margin: 18px auto 0;
+    line-height: 1.8; font-weight: 400;
+    opacity: 0; animation: fadeUp 0.7s 0.3s forwards;
+  }
+
+  /* GENDER PICKER */
+  .gender-section {
+    max-width: 680px; margin: 0 auto; padding: 32px 20px 0;
+    text-align: center; position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .gender-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px; letter-spacing: 4px; font-weight: 600;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 14px; display: block;
+  }
+
+  .gender-toggle {
+    display: inline-flex;
+    background: var(--parchment);
+    border: 1px solid var(--border);
+    border-radius: 50px; padding: 4px; gap: 2px;
+  }
+
+  .gender-btn {
+    padding: 9px 28px; border-radius: 50px;
+    border: none; background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px; letter-spacing: 2px; font-weight: 500;
+    color: var(--taupe); cursor: pointer; transition: all 0.3s;
+    text-transform: uppercase;
+  }
+
+  .gender-btn.active {
+    background: var(--navy);
+    color: var(--gold-lt);
+    box-shadow: 0 2px 12px rgba(26,39,68,0.2);
+  }
+
+  /* DIVIDER */
+  .divider {
+    max-width: 680px; margin: 28px auto;
+    display: flex; align-items: center; gap: 16px; padding: 0 20px;
+    position: relative; z-index: 1;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--sand));
+  }
+  .divider::after { background: linear-gradient(to left, transparent, var(--sand)); }
+  .divider span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; color: var(--gold); letter-spacing: 2px;
+  }
+
+  /* PROGRESS */
+  .progress-container {
+    max-width: 680px; margin: 0 auto 36px; padding: 0 20px;
+    position: relative; z-index: 1;
+  }
+  .progress-bar { height: 2px; background: var(--border); border-radius: 2px; margin-bottom: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(to right, var(--gold), var(--forest-lt)); border-radius: 2px; width: 0%; transition: width 0.5s ease; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 10px; color: var(--taupe); letter-spacing: 2px; font-weight: 500; text-transform: uppercase; }
+
+  /* MAIN CONTAINER */
+  .quiz-container { max-width: 680px; margin: 0 auto; padding: 0 20px 32px; position: relative; z-index: 1; }
+
+  /* SECTION CARDS */
+  .zodiac-section-card, .section-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 20px rgba(44,44,44,0.06), 0 1px 4px rgba(44,44,44,0.04);
+    opacity: 0; transform: translateY(18px); transition: opacity 0.5s, transform 0.5s;
+  }
+  .zodiac-section-card.visible, .section-card.visible { opacity:1; transform:translateY(0); }
+  .zodiac-section-card { border-top: 3px solid var(--gold); }
+  .section-card.hot-card  { border-top: 3px solid var(--gold-dk); }
+  .section-card.crazy-card { border-top: 3px solid var(--burgundy); }
+
+  .section-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .section-icon { width: 40px; height: 40px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .section-icon.hot    { background: rgba(184,151,58,0.12); }
+  .section-icon.crazy  { background: rgba(122,31,46,0.10); }
+  .section-icon.zodiac { background: rgba(26,39,68,0.08); }
+
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--navy); line-height: 1.1; }
+  .section-subtitle { font-size: 10px; color: var(--taupe); margin-top: 3px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+
+  /* ZODIAC INPUTS */
+  .zodiac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  @media(max-width:500px) { .zodiac-grid { grid-template-columns: 1fr; } }
+  .zodiac-field label { display: block; font-size: 9px; letter-spacing: 3px; color: var(--taupe); text-transform: uppercase; font-weight: 600; margin-bottom: 7px; }
+  .zodiac-field input[type="date"] {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    color: var(--charcoal); padding: 10px 14px; border-radius: 3px;
+    font-family: 'Montserrat', sans-serif; font-size: 13px; outline: none;
+    transition: border-color 0.2s; color-scheme: light;
+  }
+  .zodiac-field input[type="date"]:focus { border-color: var(--gold); }
+
+  .zodiac-result { background: var(--surface2); border: 1px solid var(--border); border-radius: 3px; padding: 18px 20px; display: none; }
+  .zodiac-result.show { display: block; }
+  .zodiac-compat-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .zodiac-compat-header .signs { font-size: 24px; }
+  .compat-label { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--navy); }
+  .compat-sub { font-size: 10px; color: var(--taupe); margin-top: 2px; letter-spacing: 1px; }
+  .compat-bar-wrapper { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; margin-bottom: 10px; }
+  .compat-bar-fill { height: 100%; border-radius: 2px; transition: width 0.9s ease; width: 0%; }
+  .zodiac-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .zodiac-traits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .zodiac-trait { background: rgba(184,151,58,0.1); border: 1px solid rgba(184,151,58,0.3); border-radius: 2px; padding: 3px 10px; font-size: 9px; color: var(--gold-dk); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* QUESTIONS */
+  .question { margin-bottom: 14px; padding: 15px 17px; background: var(--surface2); border-radius: 3px; border: 1px solid var(--border); border-left: 3px solid transparent; transition: border-color 0.2s, border-left-color 0.2s; }
+  .question:last-child { margin-bottom: 0; }
+  .question.answered-yes    { border-left-color: var(--gold); background: rgba(184,151,58,0.04); }
+  .question.crazy.answered-yes { border-left-color: var(--burgundy); background: rgba(122,31,46,0.04); }
+  .question.answered-no     { border-left-color: var(--forest); background: rgba(45,74,45,0.04); }
+
+  .question-label { font-size: 8px; letter-spacing: 2.5px; color: var(--taupe); text-transform: uppercase; font-weight: 600; margin-bottom: 5px; display: block; }
+  .question-label strong { color: var(--gold-dk); font-weight: 600; }
+  .question-text { font-size: 13px; line-height: 1.65; color: var(--charcoal); margin-bottom: 12px; font-weight: 400; }
+
+  .toggle-group { display: flex; gap: 8px; }
+  .toggle-btn { flex: 1; padding: 8px; border-radius: 2px; border: 1px solid var(--border); background: transparent; color: var(--taupe); font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 2px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+  .toggle-btn:hover { border-color: var(--gold); color: var(--charcoal); }
+  .toggle-btn.yes.active       { background: rgba(184,151,58,0.15); border-color: var(--gold); color: var(--gold-dk); }
+  .toggle-btn.crazy-yes.active { background: rgba(122,31,46,0.12); border-color: var(--burgundy); color: var(--burgundy); }
+  .toggle-btn.no.active        { background: rgba(45,74,45,0.1); border-color: var(--forest); color: var(--forest); }
+
+  /* SCORES */
+  .scores-row { display: flex; gap: 14px; max-width: 680px; margin: 0 auto 20px; padding: 0 20px; position: relative; z-index: 1; }
+  .score-card { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 20px; text-align: center; box-shadow: 0 2px 12px rgba(44,44,44,0.05); }
+  .score-label { font-size: 9px; letter-spacing: 3px; color: var(--taupe); text-transform: uppercase; font-weight: 600; margin-bottom: 6px; display: block; }
+  .score-value { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; line-height: 1; }
+  .score-value.hot   { color: var(--gold-dk); }
+  .score-value.crazy { color: var(--burgundy); }
+  .score-denom { font-family: 'Montserrat', sans-serif; font-size: 14px; color: var(--sand); font-weight: 300; }
+
+  /* MATRIX — bigger now */
+  .matrix-section { max-width: 680px; margin: 0 auto 20px; padding: 0 20px; position: relative; z-index: 1; }
+  .matrix-wrapper { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 28px 24px; box-shadow: 0 2px 20px rgba(44,44,44,0.06); }
+  .matrix-title { font-family: 'Cormorant Garamond', serif; font-size: 13px; letter-spacing: 4px; color: var(--taupe); text-align: center; margin-bottom: 20px; text-transform: uppercase; font-weight: 400; }
+  .matrix-grid { position: relative; width: 100%; max-width: 480px; margin: 0 auto; aspect-ratio: 1; }
+  .matrix-grid svg { width: 100%; height: 100%; overflow: visible; }
+  .matrix-dot { transition: all 0.65s cubic-bezier(0.34,1.56,0.64,1); }
+
+  /* CTA */
+  .cta-section { max-width: 680px; margin: 0 auto 20px; padding: 0 20px; text-align: center; position: relative; z-index: 1; }
+  .calc-btn { background: var(--navy); color: var(--gold-lt); border: 1px solid var(--gold-dk); padding: 16px 52px; border-radius: 2px; font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 4px; font-weight: 600; cursor: pointer; transition: all 0.25s; text-transform: uppercase; box-shadow: 0 4px 20px rgba(26,39,68,0.2); }
+  .calc-btn:hover:not(:disabled) { background: var(--gold-dk); color: var(--warm-white); transform: translateY(-1px); box-shadow: 0 8px 28px rgba(26,39,68,0.25); }
+  .calc-btn:disabled { opacity: 0.4; cursor: not-allowed; background: var(--taupe); border-color: var(--sand); color: var(--warm-white); }
+  .questions-remaining { font-size: 10px; color: var(--taupe); margin-top: 10px; letter-spacing: 1px; }
+
+  /* RESULT */
+  #result { max-width: 680px; margin: 0 auto 80px; padding: 0 20px; display: none; position: relative; z-index: 1; }
+  .result-card { border-radius: 4px; padding: 40px 32px; text-align: center; border: 1px solid; animation: resultReveal 0.65s cubic-bezier(0.34,1.56,0.64,1) forwards; box-shadow: 0 8px 40px rgba(44,44,44,0.12); }
+  @keyframes resultReveal { from{opacity:0;transform:scale(0.92) translateY(16px);} to{opacity:1;transform:scale(1) translateY(0);} }
+  .result-card.green  { background: linear-gradient(135deg, rgba(45,74,45,0.08), rgba(45,74,45,0.03)); border-color: rgba(45,74,45,0.35); }
+  .result-card.yellow { background: linear-gradient(135deg, rgba(184,151,58,0.1), rgba(184,151,58,0.03)); border-color: rgba(184,151,58,0.4); }
+  .result-card.red    { background: linear-gradient(135deg, rgba(122,31,46,0.1), rgba(122,31,46,0.03)); border-color: rgba(122,31,46,0.35); }
+
+  .result-emoji { font-size: 54px; margin-bottom: 8px; display: block; animation: bounce 0.6s 0.4s ease both; }
+  @keyframes bounce { 0%{transform:scale(0);} 60%{transform:scale(1.2);} 100%{transform:scale(1);} }
+
+  .result-zone { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+  .result-zone.green  { color: var(--forest); }
+  .result-zone.yellow { color: var(--gold-dk); }
+  .result-zone.red    { color: var(--burgundy); }
+
+  .result-title { font-family: 'Playfair Display', serif; font-size: clamp(28px,5vw,44px); font-style: italic; line-height: 1.1; margin-bottom: 18px; color: var(--navy); }
+  .result-verdict { font-size: 14px; line-height: 1.8; color: var(--muted); font-weight: 400; max-width: 460px; margin: 0 auto 24px; }
+
+  .result-scores-display { display: flex; justify-content: center; gap: 20px; padding: 16px 20px; background: rgba(44,44,44,0.04); border-radius: 3px; border: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap; }
+  .result-score-item { text-align: center; }
+  .result-score-item .label { font-size: 8px; letter-spacing: 2px; color: var(--taupe); display: block; margin-bottom: 4px; text-transform: uppercase; font-weight: 600; }
+  .result-score-item .val { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; line-height: 1; }
+  .result-score-item .val.hot    { color: var(--gold-dk); }
+  .result-score-item .val.crazy  { color: var(--burgundy); }
+  .result-score-item .val.zodiac { color: var(--navy); }
+  .sep { width: 1px; background: var(--border); align-self: stretch; }
+
+  .result-zodiac-block { background: rgba(26,39,68,0.05); border: 1px solid rgba(26,39,68,0.15); border-radius: 3px; padding: 18px; margin-bottom: 20px; display: none; }
+  .result-zodiac-block .ztitle { font-size: 9px; letter-spacing: 3px; color: var(--navy); text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+  .result-zodiac-block .signs-big { font-size: 26px; margin-bottom: 6px; }
+  .result-zodiac-block p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  .retry-btn { background: transparent; color: var(--taupe); border: 1px solid var(--border); padding: 10px 28px; border-radius: 2px; font-family: 'Montserrat', sans-serif; font-size: 10px; letter-spacing: 2px; font-weight: 600; cursor: pointer; transition: all 0.2s; text-transform: uppercase; }
+  .retry-btn:hover { border-color: var(--charcoal); color: var(--charcoal); }
+
+  .bottom-rule { height: 4px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-lt), var(--gold), transparent); margin-top: 40px; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px);} to{opacity:1;transform:translateY(0);} }
+  @media(max-width:480px) { .scores-row{flex-direction:column;} .section-card,.zodiac-section-card{padding:20px;} .result-card{padding:28px 20px;} }
+</style>
+</head>
+<body>
+
+<div class="top-rule"></div>
+
+<header>
+  <p class="eyebrow">Based on How I Met Your Mother</p>
+  <h1>The Vicky Mendoza<br><em>Diagonal</em></h1>
+  <p class="subtitle">The definitive compatibility evaluation. Attraction, character, red flags, desire, and cosmic alignment — scored without sentiment.</p>
+</header>
+
+<!-- GENDER PICKER -->
+<div class="gender-section">
+  <span class="gender-label">I am evaluating</span>
+  <div class="gender-toggle">
+    <button class="gender-btn active" id="btnHim" onclick="setGender('him')">Him</button>
+    <button class="gender-btn" id="btnHer" onclick="setGender('her')">Her</button>
+    <button class="gender-btn" id="btnThem" onclick="setGender('them')">Them</button>
+  </div>
+</div>
+
+<div class="divider"><span>❧</span></div>
+
+<div class="progress-container">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label">
+    <span id="progressText">0 / 18 ANSWERED</span>
+    <span id="progressPct">0%</span>
+  </div>
+</div>
+
+<div class="quiz-container">
+
+  <!-- ZODIAC -->
+  <div class="zodiac-section-card" id="cardZodiac">
+    <div class="section-header">
+      <div class="section-icon zodiac">✦</div>
+      <div>
+        <div class="section-title">Celestial Compatibility</div>
+        <div class="section-subtitle">Optional · Enter both birthdays for cosmic analysis</div>
+      </div>
+    </div>
+    <div class="zodiac-grid">
+      <div class="zodiac-field">
+        <label>Your Birthday</label>
+        <input type="date" id="yourDob" oninput="calcZodiac()" max="2007-12-31">
+      </div>
+      <div class="zodiac-field">
+        <label id="herLabel">Their Birthday</label>
+        <input type="date" id="herDob" oninput="calcZodiac()" max="2007-12-31">
+      </div>
+    </div>
+    <div class="zodiac-result" id="zodiacResult">
+      <div class="zodiac-compat-header">
+        <span class="signs" id="zodSigns"></span>
+        <div>
+          <div class="compat-label" id="zodCompatLabel"></div>
+          <div class="compat-sub" id="zodNames"></div>
+        </div>
+      </div>
+      <div class="compat-bar-wrapper"><div class="compat-bar-fill" id="zodBar"></div></div>
+      <p class="zodiac-desc" id="zodDesc"></p>
+      <div class="zodiac-traits" id="zodTraits"></div>
+    </div>
+  </div>
+
+  <!-- PART 1: ATTRACTION -->
+  <div class="section-card hot-card" id="card1">
+    <div class="section-header">
+      <div class="section-icon hot">◈</div>
+      <div>
+        <div class="section-title">Attraction & Character Score</div>
+        <div class="section-subtitle">1 point per YES · 9 questions</div>
+      </div>
+    </div>
+    <div id="hot-questions"></div>
+  </div>
+
+  <!-- PART 2: CRAZY -->
+  <div class="section-card crazy-card" id="card2">
+    <div class="section-header">
+      <div class="section-icon crazy">◆</div>
+      <div>
+        <div class="section-title">Red Flags & Drama Score</div>
+        <div class="section-subtitle">1 point per YES · 9 questions</div>
+      </div>
+    </div>
+    <div id="crazy-questions"></div>
+  </div>
+
+</div>
+
+<!-- LIVE SCORES -->
+<div class="scores-row">
+  <div class="score-card">
+    <span class="score-label">◈ Attraction Score</span>
+    <div class="score-value hot"><span id="hotScore">0</span><span class="score-denom">/9</span></div>
+  </div>
+  <div class="score-card">
+    <span class="score-label">◆ Red Flag Score</span>
+    <div class="score-value crazy"><span id="crazyScore">0</span><span class="score-denom">/9</span></div>
+  </div>
+</div>
+
+<!-- MATRIX — bigger -->
+<div class="matrix-section">
+  <div class="matrix-wrapper">
+    <div class="matrix-title">The Vicky Mendoza Matrix</div>
+    <div class="matrix-grid">
+      <!--
+        480×480 SVG (displayed up to 480px wide, so each unit = 480/9 ≈ 53.3px)
+        X axis = Red Flags (0→9), left to right:  cx = flags * (480/9)
+        Y axis = Attraction (0→9), top = high:    cy = (9 - attract) * (480/9)
+        GREEN  zone: top-left    — attract ≥ 6 (y ≤ 160), flags ≤ 3 (x ≤ 160)
+        RED    zone: right side  — flags ≥ 7 (x ≥ 373)
+        YELLOW zone: the middle
+        Diagonal: top-left (0,0) to bottom-right (480,480)
+      -->
+      <svg viewBox="0 0 480 480" id="matrixSvg">
+        <!-- Base parchment bg -->
+        <rect x="0" y="0" width="480" height="480" fill="#FAF7F2" rx="3"/>
+
+        <!-- GREEN zone top-left -->
+        <rect x="0" y="0" width="160" height="160" fill="rgba(45,74,45,0.12)" rx="3"/>
+        <!-- Green border accents -->
+        <rect x="0" y="0" width="3" height="160" fill="rgba(45,74,45,0.5)"/>
+        <rect x="0" y="0" width="160" height="3" fill="rgba(45,74,45,0.5)"/>
+
+        <!-- RED zone right -->
+        <rect x="373" y="0" width="107" height="480" fill="rgba(122,31,46,0.1)" rx="3"/>
+        <rect x="477" y="0" width="3" height="480" fill="rgba(122,31,46,0.45)"/>
+
+        <!-- YELLOW subtle mid-diagonal tint -->
+        <polygon points="0,160 160,0 373,0 480,107 480,373 373,480 0,480" fill="rgba(184,151,58,0.04)"/>
+
+        <!-- Zone boundary lines -->
+        <line x1="160" y1="0" x2="160" y2="480" stroke="rgba(184,151,58,0.3)" stroke-width="1" stroke-dasharray="5 4"/>
+        <line x1="373" y1="0" x2="373" y2="480" stroke="rgba(122,31,46,0.3)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <line x1="0" y1="160" x2="480" y2="160" stroke="rgba(45,74,45,0.3)" stroke-width="1" stroke-dasharray="5 4"/>
+
+        <!-- Subtle grid lines -->
+        <line x1="53.3" y1="0"  x2="53.3" y2="480" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="106.7" y1="0" x2="106.7" y2="480" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="213.3" y1="0" x2="213.3" y2="480" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="266.7" y1="0" x2="266.7" y2="480" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="320" y1="0"   x2="320" y2="480"   stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="426.7" y1="0" x2="426.7" y2="480" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+
+        <line x1="0" y1="53.3"  x2="480" y2="53.3"  stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="0" y1="106.7" x2="480" y2="106.7" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="0" y1="213.3" x2="480" y2="213.3" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="0" y1="266.7" x2="480" y2="266.7" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="0" y1="320"   x2="480" y2="320"   stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="0" y1="373.3" x2="480" y2="373.3" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+        <line x1="0" y1="426.7" x2="480" y2="426.7" stroke="rgba(44,44,44,0.04)" stroke-width="1"/>
+
+        <!-- Vicky Mendoza Diagonal: top-left to bottom-right -->
+        <line x1="0" y1="0" x2="480" y2="480" stroke="rgba(184,151,58,0.55)" stroke-width="2" stroke-dasharray="8 5"/>
+        <text font-family="'Cormorant Garamond',serif" font-size="11" fill="rgba(138,110,34,0.65)" letter-spacing="2" text-anchor="middle" transform="translate(240,240) rotate(45)">
+          <tspan dy="-9">Vicky Mendoza Diagonal</tspan>
+        </text>
+
+        <!-- Zone labels -->
+        <text x="80" y="30" fill="rgba(45,74,45,0.9)" font-size="10" font-family="'Cormorant Garamond',serif" letter-spacing="2" text-anchor="middle" font-style="italic">Wife / Husband</text>
+        <text x="80" y="44" fill="rgba(45,74,45,0.9)" font-size="10" font-family="'Cormorant Garamond',serif" letter-spacing="2" text-anchor="middle" font-style="italic">Material</text>
+
+        <text x="290" y="84" fill="rgba(138,110,34,0.8)" font-size="10" font-family="'Cormorant Garamond',serif" letter-spacing="2" text-anchor="middle" font-style="italic">Proceed With</text>
+        <text x="290" y="98" fill="rgba(138,110,34,0.8)" font-size="10" font-family="'Cormorant Garamond',serif" letter-spacing="2" text-anchor="middle" font-style="italic">Caution</text>
+
+        <text x="420" y="240" fill="rgba(122,31,46,0.85)" font-size="10" font-family="'Cormorant Garamond',serif" letter-spacing="2" text-anchor="middle" font-style="italic" transform="rotate(-90,420,240)">Run Away</text>
+
+        <!-- Axis direction labels -->
+        <text x="240" y="472" fill="rgba(122,31,46,0.4)" font-size="8.5" font-family="'Montserrat',sans-serif" letter-spacing="2" text-anchor="middle" font-weight="500">← FEWER RED FLAGS     MORE RED FLAGS →</text>
+        <text x="11" y="240" fill="rgba(138,110,34,0.4)" font-size="8.5" font-family="'Montserrat',sans-serif" letter-spacing="2" text-anchor="middle" font-weight="500" transform="rotate(-90,11,240)">← LESS ATTRACTIVE     MORE ATTRACTIVE →</text>
+
+        <!-- Tick numbers X (flags) -->
+        <text x="0"     y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">0</text>
+        <text x="53.3"  y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">1</text>
+        <text x="106.7" y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">2</text>
+        <text x="160"   y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">3</text>
+        <text x="213.3" y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">4</text>
+        <text x="266.7" y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">5</text>
+        <text x="320"   y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">6</text>
+        <text x="373.3" y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">7</text>
+        <text x="426.7" y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">8</text>
+        <text x="480"   y="465" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">9</text>
+
+        <!-- Tick numbers Y (attract) — hot=9 at top (y=0), hot=0 at bottom (y=480) -->
+        <text x="20" y="4"     fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">9</text>
+        <text x="20" y="57.3"  fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">8</text>
+        <text x="20" y="110.7" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">7</text>
+        <text x="20" y="164"   fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">6</text>
+        <text x="20" y="217.3" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">5</text>
+        <text x="20" y="270.7" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">4</text>
+        <text x="20" y="324"   fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">3</text>
+        <text x="20" y="377.3" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">2</text>
+        <text x="20" y="430.7" fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">1</text>
+        <text x="20" y="480"   fill="rgba(44,44,44,0.2)" font-size="7" font-family="'Montserrat',sans-serif" text-anchor="middle">0</text>
+
+        <!-- THE DOT — starts bottom-left (low attract, low flags): cx=0, cy=480 -->
+        <circle id="matrixDotGlow"  cx="0" cy="480" r="22" fill="#B8973A" opacity="0.06" class="matrix-dot"/>
+        <circle id="matrixDot"      cx="0" cy="480" r="9"  fill="#B8973A" opacity="0.3"  class="matrix-dot"/>
+        <circle id="matrixDotInner" cx="0" cy="480" r="4.5" fill="#B8973A" opacity="0.75" class="matrix-dot"/>
+        <circle id="matrixDotRing"  cx="0" cy="480" r="13" fill="none" stroke="#B8973A" stroke-width="1" opacity="0.2" class="matrix-dot"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <button class="calc-btn" id="calcBtn" disabled onclick="showResult()">Reveal the Verdict</button>
+  <p class="questions-remaining" id="remaining">Answer all 18 questions to reveal the verdict</p>
+</div>
+
+<!-- RESULT -->
+<div id="result">
+  <div class="result-card" id="resultCard">
+    <span class="result-emoji" id="resultEmoji"></span>
+    <div class="result-zone" id="resultZone"></div>
+    <div class="result-title" id="resultTitle"></div>
+    <p class="result-verdict" id="resultVerdict"></p>
+    <div class="result-scores-display">
+      <div class="result-score-item">
+        <span class="label">◈ Attraction</span>
+        <span class="val hot" id="rHot"></span>
+      </div>
+      <div class="sep"></div>
+      <div class="result-score-item">
+        <span class="label">◆ Red Flags</span>
+        <span class="val crazy" id="rCrazy"></span>
+      </div>
+      <div class="sep" id="zodiacSep" style="display:none"></div>
+      <div class="result-score-item" id="rZodiacBlock" style="display:none">
+        <span class="label">✦ Zodiac</span>
+        <span class="val zodiac" id="rZodiac"></span>
+      </div>
+    </div>
+    <div class="result-zodiac-block" id="resultZodiacDetail">
+      <div class="ztitle">Celestial Compatibility</div>
+      <div class="signs-big" id="rZodSigns"></div>
+      <p id="rZodText"></p>
+    </div>
+    <button class="retry-btn" onclick="resetQuiz()">Start Over</button>
+  </div>
+</div>
+
+<div class="bottom-rule"></div>
+
+<script>
+// =================== GENDER ===================
+let genderPronoun = 'they'; // them/their/they
+let genderLabel = 'them';
+
+const GENDER_MAP = {
+  him:  { pronoun:'he',   obj:'him',   poss:'his',   label:'him',  herLabel:'His Birthday' },
+  her:  { pronoun:'she',  obj:'her',   poss:'her',   label:'her',  herLabel:'Her Birthday' },
+  them: { pronoun:'they', obj:'them',  poss:'their', label:'them', herLabel:'Their Birthday' },
+};
+
+let G = GENDER_MAP.them;
+
+function setGender(g) {
+  G = GENDER_MAP[g];
+  document.getElementById('btnHim').classList.toggle('active', g==='him');
+  document.getElementById('btnHer').classList.toggle('active', g==='her');
+  document.getElementById('btnThem').classList.toggle('active', g==='them');
+  document.getElementById('herLabel').textContent = G.herLabel;
+  rebuildQuestions();
+}
+
+// =================== QUESTIONS ===================
+// Each question has a template function so pronoun can be injected
+const hotQDefs = [
+  { id:'h1', label:'The Double-Take',      t: p => `When ${p.pronoun} walks into a room, do you feel a genuine, undeniable physical pull — the kind that stops your thoughts mid-sentence?` },
+  { id:'h2', label:'The Chemistry',        t: p => `Does conversation flow effortlessly, and do ${p.pronoun} genuinely laugh at your jokes (and actually make you laugh back)?` },
+  { id:'h3', label:'The Ambition',         t: p => `Does ${p.pronoun} have real career goals, passions, or hobbies that ${p.pronoun} talks about with obvious excitement?` },
+  { id:'h4', label:'The Self-Respect',     t: p => `Does ${p.pronoun} consistently take care of ${p.poss} physical health, mental wellbeing, and personal style without being obsessive?` },
+  { id:'h5', label:'The Peace Factor',     t: p => `When you leave after spending time with ${p.obj}, do you feel energized and happy — not drained, anxious, or second-guessing yourself?` },
+  { id:'h6', label:'The Intellectual Depth', t: p => `Can ${p.pronoun} hold a genuinely stimulating conversation — beyond gossip, social media drama, and surface-level small talk?` },
+  { id:'h7', label:'The Loyalty',          t: p => `Does ${p.pronoun} consistently have your back without needing to be asked, and show up when it actually matters?` },
+  { id:'h8', label:'The Warmth',           t: p => `Is ${p.pronoun} genuinely kind and considerate to strangers, service workers, and people who can do absolutely nothing for ${p.obj}?` },
+  { id:'h9', label:'The Desire',           t: p => `Is the physical and intimate attraction mutual, consistent, and passionate — not one-sided, duty-driven, or slowly fading?` },
+];
+
+const crazyQDefs = [
+  { id:'c1', label:'The Ex Factor',        t: p => `Does ${p.pronoun} claim that every single one of ${p.poss} exes was "toxic, crazy, or a narcissist" — with zero personal accountability?` },
+  { id:'c2', label:'The Fuse',             t: p => `Does ${p.pronoun} get irrationally angry or cause scenes over minor inconveniences — a late text, a wrong order, mild traffic?` },
+  { id:'c3', label:'The Snoop',            t: p => `Has ${p.pronoun} asked to go through your phone, pushed you to cut off opposite-sex friends, or demanded constant location updates?` },
+  { id:'c4', label:'The Validation Spiral',t: p => `Does ${p.pronoun} post constant drama, cryptic "pity me" quotes, or need nonstop validation from strangers online?` },
+  { id:'c5', label:'The Entitlement',      t: p => `Does ${p.pronoun} expect you to carry the full financial, emotional, and logistical weight of the relationship while offering little in return?` },
+  { id:'c6', label:'The Hot & Cold',       t: p => `Does ${p.pronoun} regularly use silence, withdrawal, or withheld affection as punishment when ${p.pronoun} is upset?` },
+  { id:'c7', label:'The Perpetual Victim', t: p => `Does ${p.pronoun} frame ${p.poss}elf as a helpless victim in every situation — work, family, friendships, and life in general?` },
+  { id:'c8', label:'The Score Keeper',     t: p => `Does ${p.pronoun} keep a mental ledger of every past favor or slight, and weaponize it weeks or months later during arguments?` },
+  { id:'c9', label:'The Bedroom Warning', t: p => `Does ${p.pronoun} use physical intimacy as leverage — withholding or granting it strategically as a reward or punishment?` },
+];
+
+const answers = {};
+const TOTAL = hotQDefs.length + crazyQDefs.length;
+
+function buildQuestions() {
+  const hc = document.getElementById('hot-questions');
+  hc.innerHTML = '';
+  hotQDefs.forEach((q,i) => hc.innerHTML += qHTML(q, i+1, 'hot'));
+  const cc = document.getElementById('crazy-questions');
+  cc.innerHTML = '';
+  crazyQDefs.forEach((q,i) => cc.innerHTML += qHTML(q, i+1, 'crazy'));
+  // restore existing answers
+  Object.keys(answers).forEach(id => {
+    const val = answers[id];
+    const qEl = document.getElementById('q-'+id);
+    if (!qEl) return;
+    const btns = qEl.querySelectorAll('.toggle-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    btns[val ? 0 : 1].classList.add('active');
+    qEl.className = 'question' + (val ? ' answered-yes' + (qEl.dataset.type==='crazy' ? ' crazy' : '') : ' answered-no');
+  });
+}
+
+function rebuildQuestions() { buildQuestions(); }
+
+function qHTML(q, n, type) {
+  const text = q.t(G);
+  return `<div class="question" id="q-${q.id}" data-type="${type}">
+    <span class="question-label">Q${n} — <strong>${q.label}</strong></span>
+    <p class="question-text">${text}</p>
+    <div class="toggle-group">
+      <button class="toggle-btn ${type==='hot'?'yes':'crazy-yes'}" onclick="answer('${q.id}',true,this)">Yes</button>
+      <button class="toggle-btn no" onclick="answer('${q.id}',false,this)">No</button>
+    </div>
+  </div>`;
+}
+
+function answer(id, val, btn) {
+  answers[id] = val;
+  const qEl = document.getElementById('q-'+id);
+  qEl.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  qEl.className = 'question' + (val ? ' answered-yes' + (qEl.dataset.type==='crazy' ? ' crazy' : '') : ' answered-no');
+  updateScores();
+  updateProgress();
+}
+
+function getScores() {
+  let hot=0, crazy=0;
+  hotQDefs.forEach(q   => { if(answers[q.id]===true) hot++;   });
+  crazyQDefs.forEach(q => { if(answers[q.id]===true) crazy++; });
+  return {hot, crazy};
+}
+
+const N = hotQDefs.length; // 9
+const UNIT = 480 / N;     // ~53.3 px per score unit
+
+function updateScores() {
+  const {hot, crazy} = getScores();
+  document.getElementById('hotScore').textContent   = hot;
+  document.getElementById('crazyScore').textContent = crazy;
+  // cx = crazy * UNIT, cy = (N - hot) * UNIT
+  const cx = crazy * UNIT;
+  const cy = (N - hot) * UNIT;
+  ['matrixDot','matrixDotInner','matrixDotGlow','matrixDotRing'].forEach(id => {
+    const e = document.getElementById(id);
+    e.setAttribute('cx', cx); e.setAttribute('cy', cy);
+  });
+  const n = Object.keys(answers).length;
+  let fill = '#B8973A', stroke = '#B8973A';
+  if (n > 0) {
+    if (crazy >= 7) { fill = '#7A1F2E'; stroke = '#7A1F2E'; }
+    else if (hot >= 6 && crazy <= 3) { fill = '#2D4A2D'; stroke = '#2D5A2D'; }
+    else { fill = '#8A6E22'; stroke = '#B8973A'; }
+  }
+  const dot = document.getElementById('matrixDot');
+  const inner = document.getElementById('matrixDotInner');
+  const glow = document.getElementById('matrixDotGlow');
+  const ring = document.getElementById('matrixDotRing');
+  dot.setAttribute('fill', fill); dot.setAttribute('opacity', n>0?'0.85':'0.3');
+  inner.setAttribute('fill', fill); inner.setAttribute('opacity', n>0?'1':'0.75');
+  glow.setAttribute('fill', fill); glow.setAttribute('opacity', n>0?'0.15':'0.06');
+  ring.setAttribute('stroke', stroke); ring.setAttribute('opacity', n>0?'0.3':'0.2');
+}
+
+function updateProgress() {
+  const count = Object.keys(answers).length;
+  const pct = Math.round(count / TOTAL * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = count + ' / ' + TOTAL + ' ANSWERED';
+  document.getElementById('progressPct').textContent  = pct + '%';
+  const btn = document.getElementById('calcBtn'), rem = document.getElementById('remaining');
+  if (count === TOTAL) {
+    btn.disabled = false;
+    rem.textContent = 'All questions answered — ready for the verdict.';
+    rem.style.color = '#2D4A2D';
+  } else {
+    btn.disabled = true;
+    rem.textContent = (TOTAL - count) + ' question' + (TOTAL-count!==1?'s':'') + ' remaining';
+    rem.style.color = '';
+  }
+}
+
+// =================== ZODIAC ===================
+const SIGNS = [
+  { name:'Aries',       emoji:'♈', dates:[[3,21],[4,19]],  element:'Fire',  traits:['Bold','Passionate','Impulsive','Direct'] },
+  { name:'Taurus',      emoji:'♉', dates:[[4,20],[5,20]],  element:'Earth', traits:['Reliable','Sensual','Stubborn','Loyal'] },
+  { name:'Gemini',      emoji:'♊', dates:[[5,21],[6,20]],  element:'Air',   traits:['Witty','Adaptable','Dual','Social'] },
+  { name:'Cancer',      emoji:'♋', dates:[[6,21],[7,22]],  element:'Water', traits:['Nurturing','Intuitive','Protective','Moody'] },
+  { name:'Leo',         emoji:'♌', dates:[[7,23],[8,22]],  element:'Fire',  traits:['Charismatic','Generous','Proud','Dramatic'] },
+  { name:'Virgo',       emoji:'♍', dates:[[8,23],[9,22]],  element:'Earth', traits:['Analytical','Precise','Helpful','Critical'] },
+  { name:'Libra',       emoji:'♎', dates:[[9,23],[10,22]], element:'Air',   traits:['Charming','Fair','Romantic','Indecisive'] },
+  { name:'Scorpio',     emoji:'♏', dates:[[10,23],[11,21]],element:'Water', traits:['Intense','Magnetic','Loyal','Secretive'] },
+  { name:'Sagittarius', emoji:'♐', dates:[[11,22],[12,21]],element:'Fire',  traits:['Adventurous','Honest','Restless','Optimistic'] },
+  { name:'Capricorn',   emoji:'♑', dates:[[12,22],[1,19]], element:'Earth', traits:['Ambitious','Patient','Disciplined','Reserved'] },
+  { name:'Aquarius',    emoji:'♒', dates:[[1,20],[2,18]],  element:'Air',   traits:['Innovative','Independent','Aloof','Visionary'] },
+  { name:'Pisces',      emoji:'♓', dates:[[2,19],[3,20]],  element:'Water', traits:['Empathetic','Dreamy','Sensitive','Creative'] },
+];
+
+const CM = [
+//Ari Tau Gem Can Leo Vir Lib Sco Sag Cap Aqu Pis
+  [68, 45, 78, 50, 95, 42, 88, 55, 92, 48, 80, 55],
+  [45, 72, 58, 82, 50, 90, 70, 85, 48, 92, 52, 80],
+  [78, 58, 60, 52, 82, 68, 94, 48, 88, 55, 92, 58],
+  [50, 82, 52, 68, 58, 72, 60, 90, 42, 75, 52, 92],
+  [95, 50, 82, 58, 68, 52, 85, 58, 92, 42, 72, 48],
+  [42, 90, 68, 72, 52, 65, 75, 80, 52, 90, 58, 78],
+  [88, 70, 94, 60, 85, 75, 62, 52, 82, 62, 90, 58],
+  [55, 85, 48, 90, 58, 80, 52, 68, 48, 82, 58, 94],
+  [92, 48, 88, 42, 92, 52, 82, 48, 62, 52, 80, 52],
+  [48, 92, 55, 75, 42, 90, 62, 82, 52, 65, 58, 80],
+  [80, 52, 92, 52, 72, 58, 90, 58, 80, 58, 60, 62],
+  [55, 80, 58, 92, 48, 78, 58, 94, 52, 80, 62, 65],
+];
+
+const TIERS = [
+  [90,100,'Soulmate Energy 🔥','Written in the stars. Magnetic, effortless, and rare — the kind of connection people spend lifetimes searching for.'],
+  [75, 89,'Highly Compatible ✨','Strong cosmic alignment. You complement each other naturally and your differences make you stronger.'],
+  [60, 74,'Good Match 👍',      'Solid potential. You\'ll vibe well most of the time, though open communication will smooth the natural friction.'],
+  [45, 59,'Complicated Chemistry ⚡','Real attraction, real friction. This pairing takes self-awareness and patience from both sides.'],
+  [ 0, 44,'Cosmic Clash 💥',   'The universe is not betting on this one. Major differences in energy and values. Possible, but it\'s an uphill climb.'],
+];
+
+let yourSign=null, herSign=null, zodScore=0;
+
+function getSign(dob) {
+  if (!dob) return null;
+  const d = new Date(dob + 'T12:00:00');
+  const m = d.getMonth()+1, day = d.getDate();
+  for (let i=0; i<SIGNS.length; i++) {
+    const [[sm,sd],[em,ed]] = SIGNS[i].dates;
+    if (sm<=em) { if((m===sm&&day>=sd)||(m===em&&day<=ed)||(m>sm&&m<em)) return{...SIGNS[i],idx:i}; }
+    else { if((m===sm&&day>=sd)||m>sm||(m===em&&day<=ed)||m<em) return{...SIGNS[i],idx:i}; }
+  }
+  return null;
+}
+
+function getTier(s) { return TIERS.find(([mn,mx])=>s>=mn&&s<=mx)||TIERS[4]; }
+
+function calcZodiac() {
+  yourSign = getSign(document.getElementById('yourDob').value);
+  herSign  = getSign(document.getElementById('herDob').value);
+  const el = document.getElementById('zodiacResult');
+  if (!yourSign||!herSign) { el.classList.remove('show'); return; }
+  zodScore = CM[yourSign.idx][herSign.idx];
+  const [,,label,desc] = getTier(zodScore);
+  const col = zodScore>=75 ? '#2D4A2D' : zodScore>=50 ? '#8A6E22' : '#7A1F2E';
+  document.getElementById('zodSigns').textContent       = yourSign.emoji+' × '+herSign.emoji;
+  document.getElementById('zodCompatLabel').textContent = label;
+  document.getElementById('zodNames').textContent       = yourSign.name+' & '+herSign.name+' · '+zodScore+'/100';
+  document.getElementById('zodBar').style.cssText       = `width:${zodScore}%;background:${col}`;
+  document.getElementById('zodDesc').textContent        = desc;
+  const tr = document.getElementById('zodTraits');
+  tr.innerHTML = '';
+  [...yourSign.traits.slice(0,2),...herSign.traits.slice(0,2)].forEach(t => {
+    const s = document.createElement('span'); s.className='zodiac-trait'; s.textContent=t; tr.appendChild(s);
+  });
+  el.classList.add('show');
+}
+
+// =================== RESULT ===================
+function showResult() {
+  const {hot,crazy} = getScores();
+  const p = G;
+  let zone, emoji, title, verdict, cardClass;
+
+  if (crazy >= 7) {
+    zone='◆ Red Zone'; cardClass='red'; emoji='🚨'; title='Walk Away Immediately';
+    verdict=`${p.poss.charAt(0).toUpperCase()+p.poss.slice(1)} attraction score is ${hot}/${N} — but it is irrelevant. A red flag score of ${crazy}/${N} is a five-alarm disaster. The jealousy, the manipulation, the score-keeping, and the bedroom leverage will hollow out your self-worth. This is not a project. Walk away with dignity.`;
+  } else if (hot >= 6 && crazy <= 3) {
+    zone='◈ Green Zone'; cardClass='green'; emoji='💍'; title='Lock It Down';
+    verdict=`${hot}/${N} on attraction and only ${crazy}/${N} on red flags. ${p.pronoun.charAt(0).toUpperCase()+p.pronoun.slice(1)} is emotionally mature, genuinely warm, driven, and brings real peace into your life. This is long-term, foundational material — the kind of partner you actually build a life with. Do not let ${p.obj} go.`;
+  } else {
+    zone='◆ Yellow Zone'; cardClass='yellow'; emoji='⚠️'; title='Proceed With Caution';
+    if (hot >= 7 && crazy >= 5) verdict=`${hot}/${N} on attraction — magnetic, undeniable — but ${crazy}/${N} on red flags will cost you. Casual with your guard fully up, perhaps. A serious commitment? The math does not support it.`;
+    else if (hot <= 3 && crazy <= 2) verdict=`Low drama, but also low spark. ${hot}/${N} attraction and ${crazy}/${N} red flags. No danger here — but no fire either. ${p.pronoun.charAt(0).toUpperCase()+p.pronoun.slice(1)} would make an exceptional close friend. Honour that.`;
+    else verdict=`The middle ground. ${hot}/${N} attraction, ${crazy}/${N} red flags. There is enough here to be genuinely interesting, but enough friction to warrant care. Communicate clearly, watch the patterns, and keep your expectations grounded.`;
+  }
+
+  document.getElementById('resultEmoji').textContent   = emoji;
+  document.getElementById('resultZone').textContent    = zone;
+  document.getElementById('resultZone').className      = 'result-zone '+cardClass;
+  document.getElementById('resultTitle').textContent   = title;
+  document.getElementById('resultVerdict').textContent = verdict;
+  document.getElementById('resultCard').className      = 'result-card '+cardClass;
+  document.getElementById('rHot').textContent          = hot+'/'+N;
+  document.getElementById('rCrazy').textContent        = crazy+'/'+N;
+
+  if (yourSign && herSign) {
+    const [,,label,desc] = getTier(zodScore);
+    document.getElementById('rZodiacBlock').style.display = 'block';
+    document.getElementById('zodiacSep').style.display    = 'block';
+    document.getElementById('rZodiac').textContent        = zodScore+'%';
+    document.getElementById('resultZodiacDetail').style.display = 'block';
+    document.getElementById('rZodSigns').textContent      = yourSign.emoji+' '+yourSign.name+'  ×  '+herSign.emoji+' '+herSign.name;
+    document.getElementById('rZodText').textContent       = label+' — '+desc+' (Score: '+zodScore+'/100)';
+  } else {
+    document.getElementById('rZodiacBlock').style.display = 'none';
+    document.getElementById('zodiacSep').style.display    = 'none';
+    document.getElementById('resultZodiacDetail').style.display = 'none';
+  }
+
+  const r = document.getElementById('result');
+  r.style.display = 'block';
+  setTimeout(() => r.scrollIntoView({behavior:'smooth',block:'start'}), 60);
+}
+
+function resetQuiz() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('hotScore').textContent  = '0';
+  document.getElementById('crazyScore').textContent= '0';
+  document.getElementById('yourDob').value = '';
+  document.getElementById('herDob').value  = '';
+  document.getElementById('zodiacResult').classList.remove('show');
+  yourSign=herSign=null; zodScore=0;
+  updateProgress();
+  updateScores();
+  rebuildQuestions();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Scroll reveal
+function checkVisible() {
+  document.querySelectorAll('.section-card,.zodiac-section-card').forEach(c => {
+    if (c.getBoundingClientRect().top < window.innerHeight - 20) c.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', checkVisible);
+document.addEventListener('DOMContentLoaded', () => {
+  buildQuestions(); checkVisible(); setTimeout(checkVisible, 200);
+});
+</script>
+</body>
+</html>
